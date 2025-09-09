@@ -1,0 +1,54 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
+ */
+package raw;
+
+import java.util.Scanner;
+
+
+public class Raw {
+
+   
+    public static void main(String[] args) {
+         Scanner scan = new Scanner(System.in);
+        ArrayLinkedListSimulation arrList = new ArrayLinkedListSimulation();
+        int choice;
+
+        while (true) {
+            
+            System.out.println("1. Add");
+            System.out.println("2. Poll");
+            System.out.println("3. Peek");
+            System.out.println("4. Pop");
+            System.out.println("5. Print");
+            System.out.println("6. Exit");
+            System.out.print("Enter choice: ");
+            choice = scan.nextInt();
+
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter number to add: ");
+                    int num = scan.nextInt();
+                    arrList.add(num);
+                    break;
+                case 2:
+                    arrList.poll();
+                    break;
+                case 3:
+                    System.out.println("Peek: " + arrList.peek());
+                    break;
+                case 4:
+                    arrList.pop();
+                    break;
+                case 5:
+                    arrList.print();
+                    break;
+                case 6:
+                    return;
+                default:
+                    System.out.println("Invalid choice.");
+            }
+        }
+    }
+}

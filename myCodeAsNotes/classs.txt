@@ -1,0 +1,126 @@
+package raw;
+
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+
+/**
+ *
+ * @author PC
+ */
+public class ArrayLinkedListSimulation {
+
+    public int main[];
+    public int temp[];
+    public int index = 0;
+
+    public void add(int a) {
+        //initialize temp if main is not null
+        temp = new int[index];
+        if (main != null) {
+            int tempIndex = 0;
+            for (int y : main) {
+                temp[tempIndex] = y;
+                tempIndex++;
+            }
+        }
+        //initialize main array if temp is not null
+        main = new int[index + 1];
+
+        if (temp != null) {
+            int tempIndex = 0;
+            for (int y : temp) {
+                main[tempIndex] = y;
+                tempIndex++;
+            }
+        }
+
+        main[index] = a;
+        index++;
+
+        //both work back and forth by storing removing and initializing
+    }
+
+    public void poll() {
+        //removes the first element of queue by skipping the first index and create temp to store and create a new main to finalize
+        if (main != null && main.length != 0) {
+            int[] tempPoll = new int[main.length - 1];
+
+            for (int i = 0; i < tempPoll.length; i++) {
+                tempPoll[i] = main[i + 1];
+            }
+
+            main = new int[tempPoll.length];
+
+            int tempIndex = 0;
+            for (int y : tempPoll) {
+                main[tempIndex] = y;
+                tempIndex++;
+            }
+
+        } else {
+            System.out.println("No Data");
+            return;
+        }
+
+        index--;
+        if (index < 1) {
+            index = 0;
+        }
+    }
+
+    public void pop() {
+        //removes the last element of stack by reducing length and create temp to store and create a new main to finalize
+        if (main != null && main.length != 0) {
+            int[] tempPoll = new int[main.length - 1];
+
+            for (int i = 0; i < tempPoll.length; i++) {
+                tempPoll[i] = main[i];
+            }
+
+            main = new int[tempPoll.length];
+
+            int tempIndex = 0;
+            for (int y : tempPoll) {
+                main[tempIndex] = y;
+                tempIndex++;
+            }
+
+        } else {
+            System.out.println("No Data");
+            return;
+        }
+
+        index--;
+        if (index < 1) {
+            index = 0;
+        }
+    }
+
+    public int peek() {
+        //print the last element by calling the last index
+       if (main == null || main.length == 0) {
+            return -1;
+        }
+
+        return main[main.length - 1];
+    }
+    
+        public void print() {
+        if (main == null || main.length == 0) {
+            System.out.println("[]");
+            return;
+        }
+
+        System.out.print("[");
+        for (int i = 0; i < main.length; i++) {
+            System.out.print(main[i]);
+            if (i < main.length - 1) {
+                System.out.print(", ");
+            }
+        }
+        System.out.println("]");
+    }
+
+}
